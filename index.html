@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivam Giri | Web Developer</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter,Arial,sans-serif;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:#f6fbff;
+  color:#0f172a;
+  overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:999;
+  background:rgba(255,255,255,.75);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(15,23,42,.08);
+}
+
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:23px;
+  font-weight:900;
+  color:#006eff;
+}
+
+.logo span{color:#0f172a}
+
+.links a{
+  margin-left:24px;
+  font-size:14px;
+  font-weight:700;
+  color:#334155;
+}
+
+.links a:hover{color:#006eff}
+
+.menu{
+  display:none;
+  font-size:25px;
+  color:#006eff;
+}
+
+.hero{
+  min-height:100vh;
+  padding:120px 22px 70px;
+  background:
+  radial-gradient(circle at top left,#dbeeff,transparent 35%),
+  radial-gradient(circle at bottom right,#e4f7ff,transparent 35%),
+  #ffffff;
+  display:flex;
+  align-items:center;
+}
+
+.hero-wrap{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:55px;
+  align-items:center;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:50px;
+  background:#e8f3ff;
+  color:#006eff;
+  font-weight:800;
+  font-size:14px;
+  margin-bottom:22px;
+}
+
+.hero h1{
+  font-size:64px;
+  line-height:1.04;
+  font-weight:900;
+  margin-bottom:16px;
+}
+
+.hero h1 span{color:#006eff}
+
+.typing{
+  font-size:26px;
+  color:#006eff;
+  font-weight:800;
+  min-height:36px;
+  margin-bottom:18px;
+}
+
+.hero p{
+  max-width:650px;
+  color:#526173;
+  font-size:18px;
+  line-height:1.8;
+}
+
+.buttons{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+.btn{
+  padding:14px 22px;
+  border-radius:14px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+
+.primary{
+  color:white;
+  background:linear-gradient(135deg,#006eff,#00a6ff);
+}
+
+.secondary{
+  background:white;
+  color:#006eff;
+  border:1px solid #c9e4ff;
+}
+
+.photo-box{
+  position:relative;
+}
+
+.photo-card{
+  background:rgba(255,255,255,.65);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.8);
+  padding:16px;
+  border-radius:34px;
+  box-shadow:0 30px 90px rgba(0,110,255,.18);
+}
+
+.photo-card img{
+  width:100%;
+  height:560px;
+  object-fit:cover;
+  border-radius:26px;
+  display:block;
+}
+
+.float-card{
+  position:absolute;
+  left:-25px;
+  bottom:45px;
+  background:white;
+  border-radius:20px;
+  padding:18px 20px;
+  box-shadow:0 20px 50px rgba(15,23,42,.14);
+  border:1px solid #e5eef8;
+}
+
+.float-card h3{
+  color:#006eff;
+  font-size:24px;
+}
+
+.float-card p{
+  font-size:13px;
+  color:#64748b;
+  font-weight:700;
+}
+
+section{
+  padding:85px 22px;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+}
+
+.section-title{
+  font-size:38px;
+  font-weight:900;
+  margin-bottom:12px;
+}
+
+.section-subtitle{
+  color:#64748b;
+  max-width:700px;
+  line-height:1.7;
+  margin-bottom:35px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.card{
+  background:white;
+  border:1px solid #e2ecf8;
+  border-radius:26px;
+  padding:28px;
+  transition:.35s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 25px 60px rgba(0,110,255,.12);
+}
+
+.card i{
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  background:#e8f3ff;
+  color:#006eff;
+  font-size:23px;
+  margin-bottom:18px;
+}
+
+.card h3{
+  margin-bottom:12px;
+  font-size:21px;
+}
+
+.card p,.card li{
+  color:#64748b;
+  line-height:1.7;
+  font-size:15px;
+}
+
+.card ul{padding-left:18px}
+
+.skills{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.skill-box{
+  background:white;
+  padding:22px;
+  border-radius:20px;
+  border:1px solid #e2ecf8;
+}
+
+.skill-top{
+  display:flex;
+  justify-content:space-between;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.bar{
+  height:10px;
+  background:#e8f3ff;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bar span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#006eff,#00a6ff);
+  border-radius:20px;
+}
+
+.timeline{
+  display:grid;
+  gap:18px;
+}
+
+.timeline-item{
+  background:white;
+  border-left:5px solid #006eff;
+  padding:24px;
+  border-radius:18px;
+  border-top:1px solid #e2ecf8;
+  border-right:1px solid #e2ecf8;
+  border-bottom:1px solid #e2ecf8;
+}
+
+.timeline-item h3{color:#006eff;margin-bottom:6px}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.contact{
+  background:white;
+  border:1px solid #e2ecf8;
+  border-radius:24px;
+  padding:26px;
+  text-align:center;
+}
+
+.contact i{
+  color:#006eff;
+  font-size:28px;
+  margin-bottom:14px;
+}
+
+footer{
+  background:#0f172a;
+  color:white;
+  text-align:center;
+  padding:28px;
+}
+
+@media(max-width:900px){
+  .menu{display:block}
+  .links{
+    display:none;
+    position:absolute;
+    top:66px;
+    left:20px;
+    right:20px;
+    background:white;
+    padding:15px;
+    border-radius:20px;
+    border:1px solid #e2ecf8;
+  }
+  .links.active{display:block}
+  .links a{
+    display:block;
+    margin:16px;
+  }
+  .hero-wrap{
+    grid-template-columns:1fr;
+  }
+  .hero h1{
+    font-size:42px;
+  }
+  .photo-card img{
+    height:auto;
+    display: block;
+
+  }
+  .grid,.skills,.contact-grid{
+    grid-template-columns:1fr;
+  }
+  .float-card{
+    left:15px;
+    bottom:25px;
+  }
+}
+
+@media(max-width:480px){
+  .hero h1{font-size:35px}
+  .typing{font-size:21px}
+  .hero p{font-size:16px}
+  .buttons{flex-direction:column}
+  .btn{justify-content:center;width:100%}
+  .photo-card img{height:380px}
+  .section-title{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Shivam<span>Giri</span></div>
+    <i class="fa-solid fa-bars menu" onclick="toggleMenu()"></i>
+    <div class="links" id="links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-wrap">
+    <div data-aos="fade-right">
+      <div class="badge">
+        <i class="fa-solid fa-circle-check"></i>
+       Giving my best in Coding since 2019
+      </div>
+
+      <h1>Hi, I'm <span>Shivam Giri</span></h1>
+      <div class="typing"><span id="typed"></span></div>
+
+      <p>
+        Computer Science Engineering student focused on building practical,
+        responsive and database-driven web applications using HTML, CSS,
+        JavaScript, PHP and MySQL.
+      </p>
+
+      <div class="buttons">
+        <a href="#projects" class="btn primary">
+          <i class="fa-solid fa-rocket"></i> View Projects
+        </a>
+        <a href="resume.pdf" download class="btn secondary">
+          <i class="fa-solid fa-download"></i> Download Resume
+        </a>
+      </div>
+    </div>
+
+    <div class="photo-box" data-aos="fade-left">
+      <div class="photo-card">
+        <img src="shivam1.jpeg" alt="Shivam Giri">
+      </div>
+
+      <div class="float-card">
+        <h3>75+</h3>
+        <p>Practical Projects</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">About Me</h2>
+    <p class="section-subtitle" data-aos="fade-up">
+      I am pursuing B.Tech in Computer Science Engineering from Jharkhand University of Technology.
+      I like building real-world websites, business platforms and clean user interfaces.
+    </p>
+
+    <div class="grid">
+      <div class="card" data-aos="zoom-in">
+        <i class="fa-solid fa-code"></i>
+        <h3>Web Development</h3>
+        <p>Responsive websites with clean UI, fast loading and mobile-first design.</p>
+      </div>
+
+      <div class="card" data-aos="zoom-in">
+        <i class="fa-solid fa-database"></i>
+        <h3>Backend & Database</h3>
+        <p>PHP, MySQL, login systems, dashboards, products, orders and admin panels.</p>
+      </div>
+
+      <div class="card" data-aos="zoom-in">
+        <i class="fa-solid fa-briefcase"></i>
+        <h3>Career Goal</h3>
+        <p>To become a skilled software developer and build scalable real-world applications.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Technical Skills</h2>
+    <p class="section-subtitle" data-aos="fade-up">Skills that make me ready for web development work.</p>
+
+    <div class="skills">
+      <div class="skill-box" data-aos="fade-up">
+        <div class="skill-top"><span>HTML / CSS</span><span>90%</span></div>
+        <div class="bar"><span style="width:90%"></span></div>
+      </div>
+
+      <div class="skill-box" data-aos="fade-up">
+        <div class="skill-top"><span>JavaScript</span><span>75%</span></div>
+        <div class="bar"><span style="width:75%"></span></div>
+      </div>
+
+      <div class="skill-box" data-aos="fade-up">
+        <div class="skill-top"><span>PHP</span><span>80%</span></div>
+        <div class="bar"><span style="width:80%"></span></div>
+      </div>
+
+      <div class="skill-box" data-aos="fade-up">
+        <div class="skill-top"><span>MySQL</span><span>78%</span></div>
+        <div class="bar"><span style="width:78%"></span></div>
+      </div>
+
+      <div class="skill-box" data-aos="fade-up">
+        <div class="skill-top"><span>Responsive Design</span><span>88%</span></div>
+        <div class="bar"><span style="width:88%"></span></div>
+      </div>
+
+      <div class="skill-box" data-aos="fade-up">
+        <div class="skill-top"><span>GitHub</span><span>70%</span></div>
+        <div class="bar"><span style="width:70%"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Featured Projects</h2>
+    <p class="section-subtitle" data-aos="fade-up">Projects that show practical thinking and development skills.</p>
+
+    <div class="grid">
+      <div class="card" data-aos="fade-up">
+        <i class="fa-solid fa-truck-fast"></i>
+        <h3>Same-Day Delivery Platform</h3>
+        <ul>
+          <li>Vendor listing system</li>
+          <li>Rider management</li>
+          <li>Order tracking concept</li>
+          <li>Admin dashboard</li>
+        </ul>
+      </div>
+
+      <div class="card" data-aos="fade-up">
+        <i class="fa-solid fa-trophy"></i>
+        <h3>Tournament Management System</h3>
+        <ul>
+          <li>Create tournaments</li>
+          <li>Add teams and players</li>
+          <li>Live score system</li>
+          <li>Leaderboard</li>
+        </ul>
+      </div>
+
+      <div class="card" data-aos="fade-up">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <h3>E-Commerce System</h3>
+        <ul>
+          <li>Product catalog</li>
+          <li>Cart and orders</li>
+          <li>Seller dashboard</li>
+          <li>Mobile UI</li>
+        </ul>
+      </div>
+
+      <div class="card" data-aos="fade-up">
+        <i class="fa-solid fa-comments"></i>
+        <h3>Chat Application</h3>
+        <ul>
+          <li>Login system</li>
+          <li>Contacts page</li>
+          <li>Chat UI</li>
+          <li>Profile section</li>
+        </ul>
+      </div>
+
+      <div class="card" data-aos="fade-up">
+        <i class="fa-solid fa-user-tie"></i>
+        <h3>Portfolio Website</h3>
+        <ul>
+          <li>Resume download</li>
+          <li>Project showcase</li>
+          <li>Contact section</li>
+          <li>Responsive design</li>
+        </ul>
+      </div>
+
+      <div class="card" data-aos="fade-up">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>Secure Website Practice</h3>
+        <ul>
+          <li>Input validation</li>
+          <li>Session security</li>
+          <li>File upload protection</li>
+          <li>Admin access control</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Education</h2>
+    <p class="section-subtitle" data-aos="fade-up">Academic background.</p>
+
+    <div class="timeline">
+      <div class="timeline-item" data-aos="fade-right">
+        <h3>B.Tech Computer Science Engineering</h3>
+        <p>Jharkhand University of Technology — Pursuing</p>
+      </div>
+
+      <div class="timeline-item" data-aos="fade-right">
+        <h3>Class 12th</h3>
+        <p>JAC Board — 61%</p>
+      </div>
+
+      <div class="timeline-item" data-aos="fade-right">
+        <h3>Class 11th</h3>
+        <p>80%</p>
+      </div>
+
+      <div class="timeline-item" data-aos="fade-right">
+        <h3>Class 10th</h3>
+        <p>JAC Board — 90.6%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Contact Me</h2>
+    <p class="section-subtitle" data-aos="fade-up">
+      Open for internship, freelance projects and web development opportunities.
+    </p>
+
+    <div class="contact-grid">
+      <div class="contact" data-aos="zoom-in">
+        <i class="fa-solid fa-phone"></i>
+        <h3>Phone</h3>
+        <p>9304257794</p>
+      </div>
+
+      <div class="contact" data-aos="zoom-in">
+        <i class="fa-solid fa-envelope"></i>
+        <h3>Email</h3>
+        <p>girishivam540@gmail.com</p>
+      </div>
+
+      <div class="contact" data-aos="zoom-in">
+        <i class="fa-brands fa-github"></i>
+        <h3>GitHub</h3>
+        <p>Add your GitHub link</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Shivam Giri | Built with HTML, CSS & JavaScript</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init({
+  duration:900,
+  once:true
+});
+
+new Typed("#typed",{
+  strings:[
+    "Web Developer",
+    "PHP & MySQL Developer",
+    "Computer Science Student",
+    "Frontend Developer",
+    "Problem Solver"
+  ],
+  typeSpeed:60,
+  backSpeed:35,
+  loop:true
+});
+
+function toggleMenu(){
+  document.getElementById("links").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
